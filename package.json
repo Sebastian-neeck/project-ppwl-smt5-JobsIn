@@ -1,0 +1,7 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "echo 'No build step required - Using CDN Bootstrap'",
+        "build": "echo 'No build step required - Using CDN Bootstrap'"
+    }
+}

@@ -1,0 +1,62 @@
+@import 'bootstrap';
+
+/* Custom styles */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.job-card {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.badge-job-type {
+    font-size: 0.75em;
+    padding: 0.35em 0.65em;
+}
+
+.stat-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,.1);
+}
+
+.sidebar {
+    background: #f8f9fa;
+    min-height: calc(100vh - 56px);
+}
+
+.footer {
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
