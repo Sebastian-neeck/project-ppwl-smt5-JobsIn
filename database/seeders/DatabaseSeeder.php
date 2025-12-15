@@ -125,157 +125,36 @@ class DatabaseSeeder extends Seeder
             // Tech Jobs
             [
                 'title' => 'Senior PHP Laravel Developer',
-                'description' => 'Kami mencari developer senior dengan pengalaman Laravel untuk mengembangkan aplikasi web skala besar. Tanggung jawab termasuk architect system, code review, dan mentoring junior developer.',
-                'requirements' => 'PHP 8+, Laravel 10+, MySQL, Redis, REST API, Git, Docker, AWS',
+                'description' => 'Kami mencari developer senior dengan pengalaman Laravel.',
+                'requirements' => 'PHP 8+, Laravel 10+, MySQL, Redis, REST API',
                 'location' => 'Jakarta',
                 'type' => 'full_time',
-                'salary_min' => 15000000,
-                'salary_max' => 30000000,
+                'salary_min' => 15000000.00,
+                'salary_max' => 30000000.00,
             ],
             [
                 'title' => 'Frontend React Developer',
-                'description' => 'Mengembangkan user interface modern dengan React.js dan Next.js. Bekerja dalam tim agile untuk membuat aplikasi web yang responsif dan performa tinggi.',
-                'requirements' => 'React.js, Next.js, TypeScript, Tailwind CSS, Redux, REST API',
+                'description' => 'Mengembangkan user interface modern dengan React.js.',
+                'requirements' => 'React.js, TypeScript, Tailwind CSS',
                 'location' => 'Bandung',
                 'type' => 'full_time',
-                'salary_min' => 12000000,
-                'salary_max' => 25000000,
+                'salary_min' => 12000000.00,
+                'salary_max' => 25000000.00,
             ],
             [
                 'title' => 'DevOps Engineer',
-                'description' => 'Mengelola infrastructure cloud, CI/CD pipeline, dan implementasi best practices untuk deployment dan monitoring aplikasi.',
-                'requirements' => 'AWS, Docker, Kubernetes, Terraform, Jenkins, Linux, Bash',
+                'description' => 'Mengelola infrastructure cloud dan CI/CD.',
+                'requirements' => 'AWS, Docker, Kubernetes, Linux',
                 'location' => 'Remote',
                 'type' => 'remote',
-                'salary_min' => 18000000,
-                'salary_max' => 35000000,
-            ],
-            [
-                'title' => 'UI/UX Designer',
-                'description' => 'Mendesain user experience yang menarik dan user-friendly untuk aplikasi mobile dan web. Membuat prototype dan melakukan user testing.',
-                'requirements' => 'Figma, Adobe XD, UI/UX Design, Prototyping, User Research',
-                'location' => 'Jakarta',
-                'type' => 'full_time',
-                'salary_min' => 8000000,
-                'salary_max' => 18000000,
-            ],
-            [
-                'title' => 'Mobile Developer (Flutter)',
-                'description' => 'Mengembangkan aplikasi mobile cross-platform dengan Flutter. Membuat aplikasi untuk iOS dan Android dari single codebase.',
-                'requirements' => 'Flutter, Dart, Firebase, REST API, Git, Mobile Development',
-                'location' => 'Surabaya',
-                'type' => 'contract',
-                'salary_min' => 10000000,
-                'salary_max' => 20000000,
-            ],
-            [
-                'title' => 'Data Scientist',
-                'description' => 'Menganalisis data, membangun model machine learning, dan memberikan insights untuk pengambilan keputusan bisnis.',
-                'requirements' => 'Python, R, SQL, Machine Learning, Statistics, Data Visualization',
-                'location' => 'Jakarta',
-                'type' => 'full_time',
-                'salary_min' => 20000000,
-                'salary_max' => 40000000,
-            ],
-            [
-                'title' => 'Digital Marketing Specialist',
-                'description' => 'Mengelola kampanye digital marketing, SEO, social media, dan content marketing untuk meningkatkan brand awareness dan sales.',
-                'requirements' => 'Digital Marketing, SEO, Google Analytics, Social Media, Content Creation',
-                'location' => 'Remote',
-                'type' => 'part_time',
-                'salary_min' => 5000000,
-                'salary_max' => 10000000,
-            ],
-            [
-                'title' => 'Quality Assurance Engineer',
-                'description' => 'Melakukan testing manual dan automated untuk memastikan kualitas aplikasi. Membuat test plan dan test case.',
-                'requirements' => 'Manual Testing, Automated Testing, Selenium, JIRA, Test Planning',
-                'location' => 'Bandung',
-                'type' => 'full_time',
-                'salary_min' => 7000000,
-                'salary_max' => 15000000,
-            ],
-            [
-                'title' => 'System Administrator',
-                'description' => 'Mengelola server, network, dan IT infrastructure. Memastikan availability dan security system.',
-                'requirements' => 'Linux, Windows Server, Networking, Security, Cloud Infrastructure',
-                'location' => 'Jakarta',
-                'type' => 'full_time',
-                'salary_min' => 9000000,
-                'salary_max' => 18000000,
-            ],
-            [
-                'title' => 'Content Writer Part Time',
-                'description' => 'Menulis artikel, blog posts, dan content marketing untuk website dan social media.',
-                'requirements' => 'Writing, SEO, Content Marketing, Research, Bahasa Indonesia/English',
-                'location' => 'Remote',
-                'type' => 'part_time',
-                'salary_min' => 3000000,
-                'salary_max' => 6000000,
-            ],
-            [
-                'title' => 'Project Manager',
-                'description' => 'Mengelola project IT dari planning hingga delivery. Mengkoordinasi tim dan stakeholder.',
-                'requirements' => 'Project Management, Agile/Scrum, JIRA, Communication, Leadership',
-                'location' => 'Jakarta',
-                'type' => 'full_time',
-                'salary_min' => 20000000,
-                'salary_max' => 35000000,
-            ],
-            [
-                'title' => 'Backend Developer (Node.js)',
-                'description' => 'Membangun RESTful API dan microservices dengan Node.js dan Express.js.',
-                'requirements' => 'Node.js, Express.js, MongoDB, REST API, Microservices, Docker',
-                'location' => 'Yogyakarta',
-                'type' => 'remote',
-                'salary_min' => 12000000,
-                'salary_max' => 25000000,
-            ],
-            [
-                'title' => 'Cyber Security Analyst',
-                'description' => 'Memantau dan melindungi system dari ancaman cyber security. Melakukan penetration testing.',
-                'requirements' => 'Cyber Security, Network Security, Penetration Testing, SIEM, Firewall',
-                'location' => 'Jakarta',
-                'type' => 'full_time',
-                'salary_min' => 18000000,
-                'salary_max' => 30000000,
-            ],
-            [
-                'title' => 'Business Analyst',
-                'description' => 'Menganalisis kebutuhan bisnis dan menerjemahkannya ke dalam requirements teknis.',
-                'requirements' => 'Business Analysis, Requirements Gathering, UML, SQL, Communication',
-                'location' => 'Bandung',
-                'type' => 'contract',
-                'salary_min' => 10000000,
-                'salary_max' => 20000000,
-            ],
-            [
-                'title' => 'Technical Support Specialist',
-                'description' => 'Memberikan technical support kepada customer dan troubleshooting masalah teknis.',
-                'requirements' => 'Technical Support, Troubleshooting, Customer Service, IT Knowledge',
-                'location' => 'Remote',
-                'type' => 'part_time',
-                'salary_min' => 4000000,
-                'salary_max' => 8000000,
+                'salary_min' => 18000000.00,
+                'salary_max' => 35000000.00,
             ],
         ];
 
-        // Create jobs for each HRD user
+        // Create jobs
         foreach ($hrdUsers as $hrdUser) {
-            // Each HRD gets 3-4 jobs
-            $randomJobCount = rand(3, 4);
-            $selectedJobs = array_rand($jobTemplates, $randomJobCount);
-            
-            if (!is_array($selectedJobs)) {
-                $selectedJobs = [$selectedJobs];
-            }
-            
-            foreach ($selectedJobs as $jobIndex) {
-                $template = $jobTemplates[$jobIndex];
-                
-                // Add some variation to deadlines
-                $deadlineDays = rand(10, 60);
-                
+            foreach ($jobTemplates as $template) {
                 Job::create([
                     'user_id' => $hrdUser->id,
                     'title' => $template['title'],
@@ -285,7 +164,7 @@ class DatabaseSeeder extends Seeder
                     'type' => $template['type'],
                     'salary_min' => $template['salary_min'],
                     'salary_max' => $template['salary_max'],
-                    'deadline' => now()->addDays($deadlineDays),
+                    'deadline' => now()->addDays(30),
                     'status' => 'active',
                     'created_at' => now()->subDays(rand(1, 30)),
                     'updated_at' => now(),
@@ -295,7 +174,6 @@ class DatabaseSeeder extends Seeder
 
         // ==================== CREATE APPLICATIONS ====================
         
-        // Create applications for some jobs
         $jobs = Job::all();
         
         foreach ($applicantUsers as $applicantUser) {
@@ -304,10 +182,64 @@ class DatabaseSeeder extends Seeder
             $randomJobs = $jobs->random($applicationCount);
             
             foreach ($randomJobs as $job) {
-                $statuses = ['pending', 'reviewed', 'accepted', 'rejected'];
-                $weights = [40, 30, 15, 15]; // Probability weights
+                $statuses = ['pending', 'reviewed', 'shortlisted', 'interview', 'accepted', 'rejected'];
+                $weights = [30, 20, 15, 15, 10, 10];
                 
                 $randomStatus = $this->weightedRandom($statuses, $weights);
+                
+                // Initialize interview data
+                $interviewStage = 'applied';
+                $interviewResults = null;
+                $interviewScheduledAt = null;
+                $interviewNotes = null;
+                
+                // Set interview stage and results based on status
+                if ($randomStatus === 'interview') {
+                    $interviewStages = ['hr_interview', 'technical_interview', 'user_interview', 'final_interview'];
+                    $interviewStage = $interviewStages[array_rand($interviewStages)];
+                    
+                    // 50% chance to have scheduled interview
+                    if (rand(0, 1)) {
+                        $interviewScheduledAt = now()->addDays(rand(1, 14));
+                    }
+                    
+                    // Create interview results with proper structure
+                    $interviewResults = [
+                        $interviewStage => [
+                            'result' => 'pending', // Default to pending
+                            'score' => null,
+                            'evaluation_notes' => null,
+                            'evaluated_at' => null
+                        ]
+                    ];
+                    
+                } elseif ($randomStatus === 'accepted') {
+                    $interviewStage = 'offered';
+                    // Create complete interview results for accepted applications
+                    $interviewResults = [
+                        'hr_interview' => [
+                            'result' => 'passed',
+                            'score' => rand(75, 95),
+                            'evaluation_notes' => 'Kandidat menunjukkan komunikasi yang baik.',
+                            'evaluated_at' => now()->subDays(rand(5, 10))
+                        ],
+                        'technical_interview' => [
+                            'result' => 'passed',
+                            'score' => rand(80, 98),
+                            'evaluation_notes' => 'Skill teknis sesuai dengan kebutuhan.',
+                            'evaluated_at' => now()->subDays(rand(3, 7))
+                        ],
+                        'final_interview' => [
+                            'result' => 'passed',
+                            'score' => rand(85, 95),
+                            'evaluation_notes' => 'Kandidat cocok dengan budaya perusahaan.',
+                            'evaluated_at' => now()->subDays(rand(1, 3))
+                        ]
+                    ];
+                    
+                } elseif ($randomStatus === 'reviewed' || $randomStatus === 'shortlisted') {
+                    $interviewStage = 'applied';
+                }
                 
                 Application::create([
                     'job_id' => $job->id,
@@ -316,6 +248,10 @@ class DatabaseSeeder extends Seeder
                     'resume' => 'resumes/' . Str::slug($applicantUser->name) . '_cv.pdf',
                     'status' => $randomStatus,
                     'notes' => $randomStatus != 'pending' ? $this->generateNotes($randomStatus) : null,
+                    'interview_stage' => $interviewStage,
+                    'interview_scheduled_at' => $interviewScheduledAt,
+                    'interview_notes' => $interviewNotes,
+                    'interview_results' => $interviewResults,
                     'created_at' => now()->subDays(rand(1, 15)),
                     'updated_at' => now(),
                 ]);
@@ -338,6 +274,9 @@ class DatabaseSeeder extends Seeder
         $this->command->info('Total Users: ' . User::count());
         $this->command->info('Total Jobs: ' . Job::count());
         $this->command->info('Total Applications: ' . Application::count());
+        
+        $interviewApps = Application::where('status', 'interview')->count();
+        $this->command->info('Applications in Interview: ' . $interviewApps);
         $this->command->info('=========================================');
     }
     
@@ -366,11 +305,11 @@ class DatabaseSeeder extends Seeder
     private function generateCoverLetter($applicantName, $jobTitle)
     {
         $templates = [
-            "Saya sangat tertarik dengan posisi {$jobTitle} yang diumumkan. Dengan pengalaman yang relevan dan passion di bidang ini, saya yakin dapat memberikan kontribusi yang signifikan untuk perusahaan.",
-            "Setelah membaca deskripsi pekerjaan untuk {$jobTitle}, saya merasa kualifikasi dan pengalaman saya sangat sesuai dengan kebutuhan perusahaan. Saya memiliki track record yang terbukti dalam bidang terkait.",
-            "Saya menulis untuk melamar posisi {$jobTitle}. Latar belakang pendidikan dan pengalaman kerja saya telah mempersiapkan saya dengan baik untuk peran ini dan tantangan yang menyertainya.",
-            "Dengan antusiasme yang besar, saya mengajukan lamaran untuk posisi {$jobTitle}. Saya percaya bahwa kombinasi skill teknis dan soft skill yang saya miliki akan bermanfaat bagi tim dan perusahaan.",
-            "Saya tertarik untuk bergabung sebagai {$jobTitle} di perusahaan Anda. Pengalaman saya dalam project serupa dan kemampuan problem-solving akan membantu mencapai tujuan perusahaan."
+            "Saya sangat tertarik dengan posisi {$jobTitle} yang diumumkan.",
+            "Setelah membaca deskripsi pekerjaan untuk {$jobTitle}, saya merasa kualifikasi saya sangat sesuai.",
+            "Saya menulis untuk melamar posisi {$jobTitle}.",
+            "Dengan antusiasme yang besar, saya mengajukan lamaran untuk posisi {$jobTitle}.",
+            "Saya tertarik untuk bergabung sebagai {$jobTitle} di perusahaan Anda."
         ];
         
         return $templates[array_rand($templates)];
@@ -382,21 +321,11 @@ class DatabaseSeeder extends Seeder
     private function generateNotes($status)
     {
         $notes = [
-            'reviewed' => [
-                'Lamaran sedang dalam proses review oleh tim HRD.',
-                'CV telah diterima dan sedang ditinjau oleh departemen terkait.',
-                'Kandidat memenuhi kualifikasi awal, menunggu jadwal interview.',
-            ],
-            'accepted' => [
-                'Kandidat diterima! Silakan hubungi untuk proses selanjutnya.',
-                'Selamat! Anda diterima untuk posisi ini.',
-                'Lamaran diterima, harap konfirmasi ketersediaan untuk interview.',
-            ],
-            'rejected' => [
-                'Terima kasih atas lamarannya, namun posisi sudah terisi.',
-                'Kami menghargai minat Anda, tetapi kami memutuskan untuk melanjutkan dengan kandidat lain.',
-                'Terima kasih telah melamar, namun untuk saat ini kami tidak dapat melanjutkan aplikasi Anda.',
-            ]
+            'reviewed' => ['Lamaran sedang dalam proses review oleh tim HRD.'],
+            'shortlisted' => ['Kandidat masuk shortlist untuk proses interview.'],
+            'interview' => ['Menunggu konfirmasi jadwal interview.'],
+            'accepted' => ['Selamat! Anda diterima untuk posisi ini.'],
+            'rejected' => ['Terima kasih atas lamarannya, namun posisi sudah terisi.']
         ];
         
         return $notes[$status][array_rand($notes[$status])];

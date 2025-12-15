@@ -14,8 +14,25 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->text('cover_letter');
             $table->string('resume');
-            $table->enum('status', ['pending', 'reviewed', 'accepted', 'rejected'])->default('pending');
+            
+            // STATUS DENGAN 6 OPTIONS
+            $table->enum('status', [
+                'pending', 
+                'reviewed', 
+                'shortlisted',
+                'interview', 
+                'accepted', 
+                'rejected'
+            ])->default('pending');
+            
             $table->text('notes')->nullable();
+            
+            // INTERVIEW FIELDS LANGSUNG DI SINI
+            $table->string('interview_stage')->default('applied');
+            $table->timestamp('interview_scheduled_at')->nullable();
+            $table->text('interview_notes')->nullable();
+            $table->json('interview_results')->nullable();
+            
             $table->timestamps();
         });
     }

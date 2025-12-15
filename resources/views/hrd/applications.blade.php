@@ -62,6 +62,7 @@
                                         <th>Telepon</th>
                                         <th>Tanggal Lamar</th>
                                         <th>Status</th>
+                                        <th>Interview Stage</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -87,10 +88,15 @@
                                                 <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
                                                     <option value="pending" {{ $application->status == 'pending' ? 'selected' : '' }}>Pending</option>
                                                     <option value="reviewed" {{ $application->status == 'reviewed' ? 'selected' : '' }}>Reviewed</option>
+                                                    <option value="shortlisted" {{ $application->status == 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
+                                                    <option value="interview" {{ $application->status == 'interview' ? 'selected' : '' }}>Interview</option>
                                                     <option value="accepted" {{ $application->status == 'accepted' ? 'selected' : '' }}>Accepted</option>
                                                     <option value="rejected" {{ $application->status == 'rejected' ? 'selected' : '' }}>Rejected</option>
                                                 </select>
                                             </form>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">{{ $application->interview_stage_label }}</span>
                                         </td>
                                         <td>
                                             <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" 
@@ -122,6 +128,172 @@
                                                     </div>
                                                     
                                                     <hr>
+                                                    <h6>Interview Process</h6>
+                                                    
+                                                    @if($application->interview_stage !== 'applied')
+                                                    <!-- Interview Stage Progress -->
+                                                    <div class="mb-4">
+                                                        <div class="d-flex justify-content-between mb-2">
+                                                            @php
+                                                                $stages = [
+                                                                    'applied' => ['label' => 'Applied', 'class' => ''],
+                                                                    'hr_interview' => ['label' => 'HR', 'class' => ''],
+                                                                    'technical_interview' => ['label' => 'Technical', 'class' => ''],
+                                                                    'user_interview' => ['label' => 'User', 'class' => ''],
+                                                                    'final_interview' => ['label' => 'Final', 'class' => ''],
+                                                                    'offered' => ['label' => 'Offered', 'class' => '']
+                                                                ];
+                                                                
+                                                                foreach ($stages as $stage => $data) {
+                                                                    if ($stage == $application->interview_stage) {
+                                                                        $stages[$stage]['class'] = 'active';
+                                                                    } elseif (array_search($stage, array_keys($stages)) < array_search($application->interview_stage, array_keys($stages))) {
+                                                                        $stages[$stage]['class'] = 'completed';
+                                                                    }
+                                                                }
+                                                            @endphp
+                                                            
+                                                            @foreach($stages as $stage => $data)
+                                                            <div class="text-center">
+                                                                <div class="stage-circle {{ $data['class'] }} mb-1">
+                                                                    {{ array_search($stage, array_keys($stages)) + 1 }}
+                                                                </div>
+                                                                <small>{{ $data['label'] }}</small>
+                                                            </div>
+                                                            @endforeach
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <!-- Current Stage Info -->
+                                                    <div class="alert alert-info mb-3">
+                                                        <strong>Current Stage:</strong> {{ $application->interview_stage_label }}
+                                                        @if($application->interview_scheduled_at)
+                                                        <br><strong>Scheduled:</strong> {{ $application->interview_scheduled_at->format('d M Y H:i') }}
+                                                        @endif
+                                                    </div>
+                                                    @endif
+                                                    
+                                                    <!-- Interview Results - PERBAIKAN DI SINI -->
+                                                    @if($application->interview_results && is_array($application->interview_results))
+                                                    <div class="mb-4">
+                                                        <h6>Interview Results</h6>
+                                                        <div class="table-responsive">
+                                                            <table class="table table-sm">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Stage</th>
+                                                                        <th>Result</th>
+                                                                        <th>Score</th>
+                                                                        <th>Date</th>
+                                                                        <th>Notes</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach($application->interview_results as $stage => $result)
+                                                                    @php
+                                                                        // PERBAIKAN: Pastikan $result adalah array dan memiliki key 'result'
+                                                                        $resultArray = is_array($result) ? $result : [];
+                                                                        $resultValue = $resultArray['result'] ?? 'pending';
+                                                                        $score = $resultArray['score'] ?? null;
+                                                                        $date = $resultArray['evaluated_at'] ?? null;
+                                                                        $notes = $resultArray['evaluation_notes'] ?? '-';
+                                                                    @endphp
+                                                                    <tr>
+                                                                        <td>{{ ucfirst(str_replace('_', ' ', $stage)) }}</td>
+                                                                        <td>
+                                                                            <span class="badge bg-{{ $resultValue == 'passed' ? 'success' : ($resultValue == 'failed' ? 'danger' : 'warning') }}">
+                                                                                {{ ucfirst($resultValue) }}
+                                                                            </span>
+                                                                        </td>
+                                                                        <td>{{ $score ? $score . '/100' : '-' }}</td>
+                                                                        <td>{{ $date ? date('d M Y', strtotime($date)) : '-' }}</td>
+                                                                        <td>{{ $notes }}</td>
+                                                                    </tr>
+                                                                    @endforeach
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                    
+                                                    <!-- Schedule Interview Form -->
+                                                    @if(in_array($application->status, ['reviewed', 'shortlisted', 'interview']) && $application->interview_stage !== 'offered')
+                                                    <div class="card mb-3">
+                                                        <div class="card-header bg-primary text-white">
+                                                            <h6 class="mb-0">Schedule Interview</h6>
+                                                        </div>
+                                                        <div class="card-body">
+                                                            <form action="{{ route('hrd.interview.schedule', $application->id) }}" method="POST">
+                                                                @csrf
+                                                                <div class="row">
+                                                                    <div class="col-md-6 mb-3">
+                                                                        <label class="form-label">Interview Stage</label>
+                                                                        <select name="interview_stage" class="form-select" required>
+                                                                            <option value="">Select Stage</option>
+                                                                            <option value="hr_interview" {{ $application->interview_stage == 'applied' ? 'selected' : '' }}>HR Interview</option>
+                                                                            <option value="technical_interview" {{ $application->interview_stage == 'hr_interview' ? 'selected' : '' }}>Technical Interview</option>
+                                                                            <option value="user_interview" {{ $application->interview_stage == 'technical_interview' ? 'selected' : '' }}>User Interview</option>
+                                                                            <option value="final_interview" {{ $application->interview_stage == 'user_interview' ? 'selected' : '' }}>Final Interview</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="col-md-6 mb-3">
+                                                                        <label class="form-label">Meeting Link (Zoom/Meet)</label>
+                                                                        <input type="url" name="meeting_link" class="form-control" placeholder="https://zoom.us/j/...">
+                                                                    </div>
+                                                                    <div class="col-md-6 mb-3">
+                                                                        <label class="form-label">Date</label>
+                                                                        <input type="date" name="scheduled_date" class="form-control" required min="{{ date('Y-m-d') }}">
+                                                                    </div>
+                                                                    <div class="col-md-6 mb-3">
+                                                                        <label class="form-label">Time</label>
+                                                                        <input type="time" name="scheduled_time" class="form-control" required>
+                                                                    </div>
+                                                                    <div class="col-12 mb-3">
+                                                                        <label class="form-label">Notes for Candidate</label>
+                                                                        <textarea name="interview_notes" class="form-control" rows="2" placeholder="Prepare your portfolio, technical questions, etc."></textarea>
+                                                                    </div>
+                                                                </div>
+                                                                <button type="submit" class="btn btn-primary">Schedule Interview</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                    
+                                                    <!-- Update Interview Result -->
+                                                    @if($application->interview_scheduled_at && (!isset($application->interview_results[$application->interview_stage]['result']) || ($application->interview_results[$application->interview_stage]['result'] ?? 'pending') == 'pending'))
+                                                    <div class="card">
+                                                        <div class="card-header bg-success text-white">
+                                                            <h6 class="mb-0">Update Interview Result</h6>
+                                                        </div>
+                                                        <div class="card-body">
+                                                            <form action="{{ route('hrd.interview.update-result', $application->id) }}" method="POST">
+                                                                @csrf
+                                                                <input type="hidden" name="interview_stage" value="{{ $application->interview_stage }}">
+                                                                <div class="row">
+                                                                    <div class="col-md-4 mb-3">
+                                                                        <label class="form-label">Result</label>
+                                                                        <select name="result" class="form-select" required>
+                                                                            <option value="passed">Passed</option>
+                                                                            <option value="failed">Failed</option>
+                                                                            <option value="pending">Pending</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="col-md-4 mb-3">
+                                                                        <label class="form-label">Score (1-100)</label>
+                                                                        <input type="number" name="score" class="form-control" min="1" max="100">
+                                                                    </div>
+                                                                    <div class="col-md-4 mb-3">
+                                                                        <label class="form-label">Notes</label>
+                                                                        <textarea name="notes" class="form-control" rows="1" placeholder="Evaluation notes"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                                <button type="submit" class="btn btn-success">Save Result</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                    @endif
+                                                    
+                                                    <hr>
                                                     <h6>Update Status</h6>
                                                     <form action="{{ route('hrd.applications.update-status', $application->id) }}" method="POST">
                                                         @csrf
@@ -131,8 +303,21 @@
                                                             <select name="status" class="form-select">
                                                                 <option value="pending" {{ $application->status == 'pending' ? 'selected' : '' }}>Pending</option>
                                                                 <option value="reviewed" {{ $application->status == 'reviewed' ? 'selected' : '' }}>Reviewed</option>
+                                                                <option value="shortlisted" {{ $application->status == 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
+                                                                <option value="interview" {{ $application->status == 'interview' ? 'selected' : '' }}>Interview</option>
                                                                 <option value="accepted" {{ $application->status == 'accepted' ? 'selected' : '' }}>Accepted</option>
                                                                 <option value="rejected" {{ $application->status == 'rejected' ? 'selected' : '' }}>Rejected</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Interview Stage</label>
+                                                            <select name="interview_stage" class="form-select">
+                                                                <option value="applied" {{ $application->interview_stage == 'applied' ? 'selected' : '' }}>Applied</option>
+                                                                <option value="hr_interview" {{ $application->interview_stage == 'hr_interview' ? 'selected' : '' }}>HR Interview</option>
+                                                                <option value="technical_interview" {{ $application->interview_stage == 'technical_interview' ? 'selected' : '' }}>Technical Interview</option>
+                                                                <option value="user_interview" {{ $application->interview_stage == 'user_interview' ? 'selected' : '' }}>User Interview</option>
+                                                                <option value="final_interview" {{ $application->interview_stage == 'final_interview' ? 'selected' : '' }}>Final Interview</option>
+                                                                <option value="offered" {{ $application->interview_stage == 'offered' ? 'selected' : '' }}>Offered</option>
                                                             </select>
                                                         </div>
                                                         <div class="mb-3">
@@ -166,4 +351,35 @@
         </div>
     </div>
 </div>
+
+<style>
+.stage-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-weight: bold;
+}
+
+.stage-circle.completed {
+    background: #198754;
+    color: white;
+}
+
+.stage-circle.active {
+    background: #0d6efd;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(13, 110, 253, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+}
+</style>
 @endsection

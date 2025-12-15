@@ -16,8 +16,8 @@ return new class extends Migration
             $table->text('requirements');
             $table->string('location');
             $table->enum('type', ['full_time', 'part_time', 'contract', 'remote']);
-            $table->decimal('salary_min', 10, 2)->nullable();
-            $table->decimal('salary_max', 10, 2)->nullable();
+            $table->decimal('salary_min', 18, 2)->nullable();
+            $table->decimal('salary_max', 18, 2)->nullable();
             $table->date('deadline');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();

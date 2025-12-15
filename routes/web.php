@@ -26,11 +26,18 @@ Route::get('/jobs/{id}', [JobController::class, 'show'])->name('jobs.show');
 Route::middleware(['auth'])->group(function () {
     // Applicant routes
     Route::post('/jobs/{id}/apply', [JobController::class, 'apply'])->name('jobs.apply');
+    Route::get('/jobs/{id}/apply/confirmation', [JobController::class, 'confirmation'])->name('jobs.apply.confirmation');
     Route::get('/my-applications', [JobController::class, 'myApplications'])->name('jobs.my-applications');
     Route::get('/download-resume/{id}', [JobController::class, 'downloadResume'])->name('download.resume');
+    
+    // Profile routes
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.update.password');
+    Route::post('/profile/resume', [ProfileController::class, 'uploadResume'])->name('profile.upload.resume');
 });
 
-// HRD routes (require auth + role:hrd) - CARA LARAVEL 12
+// HRD routes (require auth + role:hrd)
 Route::prefix('hrd')->group(function () {
     Route::get('/dashboard', [HRDController::class, 'dashboard'])
         ->middleware(['auth', 'role:hrd'])
@@ -67,9 +74,27 @@ Route::prefix('hrd')->group(function () {
     Route::put('/applications/{id}/status', [HRDController::class, 'updateApplicationStatus'])
         ->middleware(['auth', 'role:hrd'])
         ->name('hrd.applications.update-status');
+    
+    // Interview Management
+    Route::post('/applications/{id}/schedule-interview', [HRDController::class, 'interviewSchedule'])
+        ->middleware(['auth', 'role:hrd'])
+        ->name('hrd.interview.schedule');
+    
+    Route::post('/applications/{id}/update-interview-result', [HRDController::class, 'updateInterviewResult'])
+        ->middleware(['auth', 'role:hrd'])
+        ->name('hrd.interview.update-result');
+    
+    // HRD Company Profile (optional)
+    Route::get('/company-profile', [HRDController::class, 'companyProfile'])
+        ->middleware(['auth', 'role:hrd'])
+        ->name('hrd.company-profile');
+    
+    Route::put('/company-profile', [HRDController::class, 'updateCompanyProfile'])
+        ->middleware(['auth', 'role:hrd'])
+        ->name('hrd.company-profile.update');
 });
 
-// Admin routes (require auth + role:admin) - CARA LARAVEL 12
+// Admin routes (require auth + role:admin)
 Route::prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])
         ->middleware(['auth', 'role:admin'])
@@ -109,11 +134,7 @@ Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
-// Profile routes (protected)
-Route::middleware(['auth'])->group(function () {
-    // Profile - GET untuk menampilkan, PUT untuk update
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
-    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.update.password');
-    Route::post('/profile/resume', [ProfileController::class, 'uploadResume'])->name('profile.upload.resume');
+// Custom Error Page Fallback
+Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
 });

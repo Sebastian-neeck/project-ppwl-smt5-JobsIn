@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class HRDController extends Controller
 {
-    // HAPUS constructor middleware, karena di Laravel 12 middleware diatur di Route
-    
     public function dashboard()
     {
         $user = Auth::user();
@@ -23,6 +21,9 @@ class HRDController extends Controller
             'pending_applications' => Application::whereHas('job', function($query) use ($user) {
                 $query->where('user_id', $user->id);
             })->where('status', 'pending')->count(),
+            'interview_applications' => Application::whereHas('job', function($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })->where('status', 'interview')->count(),
         ];
 
         $recentJobs = Job::where('user_id', $user->id)->latest()->take(5)->get();
@@ -37,13 +38,11 @@ class HRDController extends Controller
     {
         $user = Auth::user();
         
-        // Get jobs with applications count
         $jobs = Job::where('user_id', $user->id)
             ->withCount('applications')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
         
-        // Get stats
         $totalApplicants = Application::whereHas('job', function($query) use ($user) {
             $query->where('user_id', $user->id);
         })->count();
@@ -68,7 +67,6 @@ class HRDController extends Controller
             'requirements' => 'required|string',
             'location' => 'required|string|max:255',
             'type' => 'required|in:full_time,part_time,contract,remote',
-            // PERUBAHAN: Max sesuai DECIMAL(18,2) = 99,999,999,999,999.99
             'salary_min' => 'nullable|numeric|min:0|max:99999999999999.99',
             'salary_max' => 'nullable|numeric|min:0|max:99999999999999.99',
             'deadline' => 'required|date|after:today',
@@ -78,7 +76,6 @@ class HRDController extends Controller
             'deadline.after' => 'Deadline must be after today',
         ]);
         
-        // Validasi tambahan: salary_max harus > salary_min
         if ($request->salary_min && $request->salary_max) {
             if ($request->salary_max <= $request->salary_min) {
                 return back()->withErrors([
@@ -119,7 +116,6 @@ class HRDController extends Controller
             'requirements' => 'required|string',
             'location' => 'required|string|max:255',
             'type' => 'required|in:full_time,part_time,contract,remote',
-            // PERUBAHAN: Max sesuai DECIMAL(18,2)
             'salary_min' => 'nullable|numeric|min:0|max:99999999999999.99',
             'salary_max' => 'nullable|numeric|min:0|max:99999999999999.99',
             'deadline' => 'required|date|after:today',
@@ -130,7 +126,6 @@ class HRDController extends Controller
             'deadline.after' => 'Deadline must be after today',
         ]);
         
-        // Validasi tambahan: salary_max harus > salary_min
         if ($request->salary_min && $request->salary_max) {
             if ($request->salary_max <= $request->salary_min) {
                 return back()->withErrors([
@@ -175,16 +170,114 @@ class HRDController extends Controller
     public function updateApplicationStatus(Request $request, $id)
     {
         $request->validate([
-            'status' => 'required|in:pending,reviewed,accepted,rejected',
-            'notes' => 'nullable|string'
+            'status' => 'required|in:pending,reviewed,shortlisted,interview,accepted,rejected',
+            'notes' => 'nullable|string',
+            'interview_stage' => 'nullable|in:applied,hr_interview,technical_interview,user_interview,final_interview,offered',
+            'interview_scheduled_at' => 'nullable|date|after:now',
+            'interview_notes' => 'nullable|string'
         ]);
 
         $application = Application::findOrFail($id);
-        $application->update([
+        
+        $updateData = [
             'status' => $request->status,
             'notes' => $request->notes
-        ]);
+        ];
+
+        if ($request->has('interview_stage')) {
+            $updateData['interview_stage'] = $request->interview_stage;
+            
+            if ($request->has('interview_result')) {
+                $results = $application->interview_results ?? [];
+                $results[$request->interview_stage] = [
+                    'result' => $request->interview_result,
+                    'notes' => $request->interview_notes ?? '',
+                    'updated_at' => now()
+                ];
+                $updateData['interview_results'] = $results;
+            }
+        }
+
+        if ($request->has('interview_scheduled_at')) {
+            $updateData['interview_scheduled_at'] = $request->interview_scheduled_at;
+        }
+
+        $application->update($updateData);
 
         return redirect()->back()->with('success', 'Status lamaran berhasil diperbarui');
+    }
+
+    public function interviewSchedule(Request $request, $id)
+    {
+        $request->validate([
+            'interview_stage' => 'required|in:hr_interview,technical_interview,user_interview,final_interview',
+            'scheduled_date' => 'required|date|after:now',
+            'scheduled_time' => 'required',
+            'interview_notes' => 'nullable|string',
+            'meeting_link' => 'nullable|url'
+        ]);
+
+        $application = Application::findOrFail($id);
+        
+        $scheduledAt = $request->scheduled_date . ' ' . $request->scheduled_time;
+        
+        $application->update([
+            'interview_stage' => $request->interview_stage,
+            'interview_scheduled_at' => $scheduledAt,
+            'interview_notes' => $request->interview_notes,
+            'status' => 'interview'
+        ]);
+
+        $results = $application->interview_results ?? [];
+        $results[$request->interview_stage] = [
+            'scheduled_at' => $scheduledAt,
+            'meeting_link' => $request->meeting_link,
+            'notes' => $request->interview_notes,
+            'created_at' => now()
+        ];
+        
+        $application->update(['interview_results' => $results]);
+
+        return redirect()->back()->with('success', 'Jadwal interview berhasil ditetapkan');
+    }
+
+    public function updateInterviewResult(Request $request, $id)
+    {
+        $request->validate([
+            'interview_stage' => 'required|in:hr_interview,technical_interview,user_interview,final_interview',
+            'result' => 'required|in:passed,failed,pending',
+            'notes' => 'nullable|string',
+            'score' => 'nullable|integer|min:1|max:100'
+        ]);
+
+        $application = Application::findOrFail($id);
+        
+        $results = $application->interview_results ?? [];
+        $results[$request->interview_stage] = array_merge(
+            $results[$request->interview_stage] ?? [],
+            [
+                'result' => $request->result,
+                'score' => $request->score,
+                'evaluation_notes' => $request->notes,
+                'evaluated_at' => now()
+            ]
+        );
+        
+        $application->update(['interview_results' => $results]);
+
+        if ($request->result === 'passed') {
+            $nextStage = $application->getNextStage();
+            if ($nextStage) {
+                $application->update(['interview_stage' => $nextStage]);
+            }
+            
+            if ($nextStage === 'offered') {
+                $application->update(['status' => 'accepted']);
+            }
+        } elseif ($request->result === 'failed') {
+            $application->update(['status' => 'rejected']);
+        }
+
+        return redirect()->back()->with('success', 'Hasil interview berhasil diperbarui');
     }
 }

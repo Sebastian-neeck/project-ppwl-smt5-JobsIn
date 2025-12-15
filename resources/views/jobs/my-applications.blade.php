@@ -46,6 +46,83 @@
                             {{ Str::limit($application->cover_letter, 150) }}
                         </p>
                         
+                        <!-- Interview Process Section -->
+                        @if($application->interview_stage !== 'applied')
+                        <div class="mt-3 border-top pt-3">
+                            <h6>Interview Process:</h6>
+                            
+                            <!-- Progress Bar -->
+                            <div class="progress mb-2" style="height: 20px;">
+                                @php
+                                    $stages = ['applied', 'hr_interview', 'technical_interview', 'user_interview', 'final_interview', 'offered'];
+                                    $currentIndex = array_search($application->interview_stage, $stages);
+                                    $percentage = ($currentIndex / (count($stages) - 1)) * 100;
+                                @endphp
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" 
+                                     style="width: {{ $percentage }}%"
+                                     aria-valuenow="{{ $percentage }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                    Stage {{ $currentIndex + 1 }} of {{ count($stages) }}
+                                </div>
+                            </div>
+                            
+                            <!-- Current Stage -->
+                            <div class="alert alert-info py-2 mb-2">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Current Stage:</strong> {{ $application->interview_stage_label }}
+                            </div>
+                            
+                            <!-- Interview Details -->
+                            @if($application->interview_scheduled_at)
+                            <div class="alert alert-warning py-2 mb-2">
+                                <i class="bi bi-calendar-check me-2"></i>
+                                <strong>Interview Scheduled:</strong> {{ $application->interview_scheduled_at->format('d M Y H:i') }}
+                                
+                                @if(isset($application->interview_results[$application->interview_stage]['meeting_link']))
+                                <br>
+                                <i class="bi bi-link me-2"></i>
+                                <a href="{{ $application->interview_results[$application->interview_stage]['meeting_link'] }}" target="_blank" class="text-decoration-none">
+                                    Join Meeting
+                                </a>
+                                @endif
+                            </div>
+                            @endif
+                            
+                            <!-- Interview Results -->
+                            @if($application->interview_results)
+                            <div class="mt-2">
+                                <button class="btn btn-outline-info btn-sm w-100" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#interviewResults{{ $application->id }}">
+                                    <i class="bi bi-clipboard-data me-1"></i> View Interview Results
+                                </button>
+                                
+                                <div class="collapse mt-2" id="interviewResults{{ $application->id }}">
+                                    <div class="card card-body">
+                                        @foreach($application->interview_results as $stage => $result)
+                                        @if(isset($result['result']))
+                                        <div class="mb-2">
+                                            <strong>{{ ucfirst(str_replace('_', ' ', $stage)) }}:</strong>
+                                            <span class="badge bg-{{ $result['result'] == 'passed' ? 'success' : ($result['result'] == 'failed' ? 'danger' : 'warning') }}">
+                                                {{ ucfirst($result['result']) }}
+                                            </span>
+                                            @if(isset($result['score']))
+                                            <span class="ms-2">Score: {{ $result['score'] }}/100</span>
+                                            @endif
+                                            @if(isset($result['evaluation_notes']))
+                                            <div class="mt-1 small text-muted">{{ $result['evaluation_notes'] }}</div>
+                                            @endif
+                                        </div>
+                                        @endif
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+                        </div>
+                        @endif
+                        
                         <div class="row mb-3">
                             <div class="col-6">
                                 <small class="text-muted">
