@@ -12,7 +12,7 @@
                 <a href="{{ route('jobs.index') }}" class="btn btn-light btn-lg">Cari Lowongan</a>
             </div>
             <div class="col-lg-4">
-                <img src="https://via.placeholder.com/300x200" alt="Job Illustration" class="img-fluid rounded">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200" alt="Job Illustration" class="img-fluid rounded">
             </div>
         </div>
     </div>

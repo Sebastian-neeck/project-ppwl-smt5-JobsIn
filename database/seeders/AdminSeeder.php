@@ -13,9 +13,9 @@ class AdminSeeder extends Seeder
         // Cek dulu apakah user sudah ada
         $users = [
             [
-                'email' => 'admin@jobstreet.com',
-                'name' => 'Admin JobStreet',
-                'password' => Hash::make('password123'),
+                'email' => 'admin@jobsin.com',
+                'name' => 'Admin JobsIn',
+                'password' => Hash::make('onlyadmin'),
                 'role' => 'admin',
                 'phone' => '081234567890',
                 'address' => 'Jakarta',

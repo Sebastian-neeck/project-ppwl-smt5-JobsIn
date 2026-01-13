@@ -362,7 +362,7 @@
                                 @elseif(auth()->user()->isAdmin())
                                     <span class="badge bg-danger ms-1">Admin</span>
                                 @else
-                                    <span class="badge bg-success ms-1">Pencari Kerja</span>
+                                    <span class="badge bg-success ms-1">applicant</span>
                                 @endif
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
@@ -471,7 +471,7 @@
                     <h5 class="mb-3">Kontak</h5>
                     <ul class="list-unstyled text-light">
                         <li class="mb-2"><i class="bi bi-envelope me-2"></i> info@jobsIn.com</li>
-                        <li class="mb-2"><i class="bi bi-telephone me-2"></i> (021) 1234-5678</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2"></i> (+62) 896-7673-7200</li>
                         <li><i class="bi bi-geo-alt me-2"></i> Jakarta, Indonesia</li>
                     </ul>
                 </div>

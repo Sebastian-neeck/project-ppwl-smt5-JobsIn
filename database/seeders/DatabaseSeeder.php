@@ -22,9 +22,9 @@ class DatabaseSeeder extends Seeder
         
         // Create Admin User
         $adminUser = User::create([
-            'name' => 'Admin JobStreet',
-            'email' => 'admin@jobstreet.com',
-            'password' => Hash::make('password123'),
+            'name' => 'Admin JobsIn',
+            'email' => 'admin@jobsin.com',
+            'password' => Hash::make('onlyadmin'),
             'role' => 'admin',
             'phone' => '081234567890',
             'address' => 'Jakarta',
@@ -264,10 +264,8 @@ class DatabaseSeeder extends Seeder
         $this->command->info('Database seeded successfully!');
         $this->command->info('=========================================');
         $this->command->info('Test Credentials:');
-        $this->command->info('Admin: admin@jobstreet.com / password123');
+        $this->command->info('Admin: admin@jobsin.com / masa ADMIN lupa password');
         $this->command->info('HRD 1: hrd@techinnovation.id / password123');
-        $this->command->info('HRD 2: hrd@digitalcreative.com / password123');
-        $this->command->info('Applicant 1: john@example.com / password123');
         $this->command->info('Applicant 2: jane@example.com / password123');
         $this->command->info('=========================================');
         $this->command->info('Statistics:');

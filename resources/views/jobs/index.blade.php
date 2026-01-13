@@ -62,85 +62,7 @@
     <div class="row">
         <!-- Filters Sidebar -->
         <div class="col-lg-3 mb-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body">
-                    <h5 class="card-title mb-4">Filter</h5>
-                    
-                    <!-- Job Type Filter -->
-                    <div class="mb-4">
-                        <h6 class="mb-3">Tipe Pekerjaan</h6>
-                        <form id="filter-form" method="GET" action="{{ route('jobs.index') }}">
-                            @foreach($jobTypes ?? [] as $key => $label)
-                            <div class="form-check mb-2">
-                                <input class="form-check-input job-type-filter" type="checkbox" 
-                                       name="type_filter[]" value="{{ $key }}" 
-                                       id="type-{{ $key }}"
-                                       {{ in_array($key, request('type_filter', [])) ? 'checked' : '' }}>
-                                <label class="form-check-label" for="type-{{ $key }}">
-                                    <i class="bi 
-                                        {{ $key == 'full_time' ? 'bi-briefcase' : 
-                                           ($key == 'part_time' ? 'bi-clock' : 
-                                           ($key == 'contract' ? 'bi-file-earmark-text' : 'bi-house')) }} 
-                                        me-2"></i> 
-                                    {{ $label }}
-                                </label>
-                            </div>
-                            @endforeach
-                            
-                            <!-- Salary Range -->
-                            <div class="mb-4">
-                                <h6 class="mb-3">Range Gaji (Juta)</h6>
-                                <div class="row g-2 mb-2">
-                                    <div class="col-6">
-                                        <input type="number" name="salary_min" class="form-control form-control-sm" 
-                                               placeholder="Min" value="{{ request('salary_min') }}" min="0" step="1">
-                                    </div>
-                                    <div class="col-6">
-                                        <input type="number" name="salary_max" class="form-control form-control-sm" 
-                                               placeholder="Max" value="{{ request('salary_max') }}" min="0" step="1">
-                                    </div>
-                                </div>
-                                <small class="text-muted">Kosongkan untuk semua gaji</small>
-                            </div>
-                            
-                            <!-- Location Filter -->
-                            <div class="mb-4">
-                                <h6 class="mb-3">Lokasi</h6>
-                                <select name="location_filter" class="form-select form-select-sm" id="location-filter">
-                                    <option value="">Semua Lokasi</option>
-                                    @foreach($locations ?? [] as $location)
-                                        <option value="{{ $location }}" 
-                                            {{ request('location_filter') == $location ? 'selected' : '' }}>
-                                            {{ $location }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            
-                            <!-- Sorting -->
-                            <div class="mb-4">
-                                <h6 class="mb-3">Urutkan</h6>
-                                <select name="sort" class="form-select form-select-sm" id="sort-filter">
-                                    <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Terbaru</option>
-                                    <option value="salary_high" {{ request('sort') == 'salary_high' ? 'selected' : '' }}>Gaji Tertinggi</option>
-                                    <option value="salary_low" {{ request('sort') == 'salary_low' ? 'selected' : '' }}>Gaji Terendah</option>
-                                    <option value="deadline" {{ request('sort') == 'deadline' ? 'selected' : '' }}>Deadline Terdekat</option>
-                                </select>
-                            </div>
-                            
-                            <!-- Hidden fields to preserve search -->
-                            @if(request('search'))
-                                <input type="hidden" name="search" value="{{ request('search') }}">
-                            @endif
-                            
-                            <button type="submit" class="btn btn-primary w-100">Terapkan Filter</button>
-                            <a href="{{ route('jobs.index') }}" class="btn btn-outline-secondary w-100 mt-2">
-                                Reset Filter
-                            </a>
-                        </form>
-                    </div>
-                </div>
-            </div>
+            
             
             <!-- For Employers Card -->
             @guest
@@ -161,8 +83,8 @@
                 <div>
                     <h4 class="mb-0">Lowongan Tersedia</h4>
                     <p class="text-muted mb-0">
-                        @if($jobs->total() > 0)
-                            Menampilkan {{ $jobs->firstItem() }} - {{ $jobs->lastItem() }} dari {{ $jobs->total() }} lowongan
+                        @if($jobs->count() > 0)
+                            Menampilkan {{ $jobs->count() }} lowongan
                         @else
                             Tidak ada lowongan ditemukan
                         @endif
@@ -175,7 +97,7 @@
                     @if(request('search'))
                     <span class="badge bg-primary d-flex align-items-center">
                         Pencarian: {{ request('search') }}
-                        <a href="{{ route('jobs.index', array_merge(request()->except('search'), ['page' => 1])) }}" 
+                        <a href="{{ route('jobs.index', request()->except('search')) }}" 
                            class="text-white ms-2" style="text-decoration: none;">×</a>
                     </span>
                     @endif
@@ -183,7 +105,7 @@
                     @if(request('type'))
                     <span class="badge bg-info d-flex align-items-center">
                         Tipe: {{ $jobTypes[request('type')] ?? request('type') }}
-                        <a href="{{ route('jobs.index', array_merge(request()->except('type'), ['page' => 1])) }}" 
+                        <a href="{{ route('jobs.index', request()->except('type')) }}" 
                            class="text-white ms-2" style="text-decoration: none;">×</a>
                     </span>
                     @endif
@@ -191,7 +113,23 @@
                     @if(request('location'))
                     <span class="badge bg-success d-flex align-items-center">
                         Lokasi: {{ request('location') }}
-                        <a href="{{ route('jobs.index', array_merge(request()->except('location'), ['page' => 1])) }}" 
+                        <a href="{{ route('jobs.index', request()->except('location')) }}" 
+                           class="text-white ms-2" style="text-decoration: none;">×</a>
+                    </span>
+                    @endif
+                    
+                    @if(request('salary_min'))
+                    <span class="badge bg-warning d-flex align-items-center">
+                        Gaji Min: Rp {{ number_format(request('salary_min'), 0, ',', '.') }}
+                        <a href="{{ route('jobs.index', request()->except('salary_min')) }}" 
+                           class="text-white ms-2" style="text-decoration: none;">×</a>
+                    </span>
+                    @endif
+                    
+                    @if(request('salary_max'))
+                    <span class="badge bg-warning d-flex align-items-center">
+                        Gaji Max: Rp {{ number_format(request('salary_max'), 0, ',', '.') }}
+                        <a href="{{ route('jobs.index', request()->except('salary_max')) }}" 
                            class="text-white ms-2" style="text-decoration: none;">×</a>
                     </span>
                     @endif
@@ -206,7 +144,13 @@
                         <div class="row align-items-center">
                             <div class="col-md-2 text-center mb-3 mb-md-0">
                                 <div class="bg-light rounded-circle p-4 d-inline-flex">
-                                    <i class="bi bi-building display-6 text-primary"></i>
+                                    @if($job->user->company_logo)
+                                        <img src="{{ asset('storage/' . $job->user->company_logo) }}" 
+                                             alt="{{ $job->user->company_name }}" 
+                                             class="img-fluid" style="max-height: 80px;">
+                                    @else
+                                        <i class="bi bi-building display-6 text-primary"></i>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-7 mb-3 mb-md-0">
@@ -251,10 +195,8 @@
                 </div>
                 @endforeach
 
-                <!-- Pagination -->
-                <nav aria-label="Page navigation" class="mt-4">
-                    {{ $jobs->withQueryString()->links() }}
-                </nav>
+                <!-- Catatan: Semua lowongan ditampilkan tanpa pagination -->
+                
             @else
                 <div class="card border-0 shadow-sm">
                     <div class="card-body text-center py-5">
@@ -278,7 +220,7 @@
                 <div class="card-body">
                     <div class="row text-center">
                         <div class="col-md-3 mb-3 mb-md-0">
-                            <h5 class="text-primary">{{ $jobs->total() }}</h5>
+                            <h5 class="text-primary">{{ $jobs->count() }}</h5>
                             <small class="text-muted">Total Lowongan</small>
                         </div>
                         <div class="col-md-3 mb-3 mb-md-0">
@@ -320,22 +262,6 @@
         
         filterInputs.forEach(input => {
             input.addEventListener('change', function() {
-                // Handle type filter checkboxes
-                if (this.classList.contains('job-type-filter')) {
-                    const typeCheckboxes = filterForm.querySelectorAll('.job-type-filter:checked');
-                    const typeSelect = filterForm.querySelector('select[name="type"]');
-                    
-                    if (typeCheckboxes.length === 1) {
-                        // If only one checkbox is checked, use single type parameter
-                        typeSelect.value = typeCheckboxes[0].value;
-                    } else if (typeCheckboxes.length > 1) {
-                        // If multiple checkboxes are checked, we need to handle differently
-                        // For now, just submit the form with array values
-                    } else {
-                        typeSelect.value = '';
-                    }
-                }
-                
                 // Submit form after a short delay
                 setTimeout(() => {
                     filterForm.submit();
@@ -351,6 +277,13 @@
             salaryMax.addEventListener('change', function() {
                 if (salaryMin.value && this.value && parseInt(this.value) < parseInt(salaryMin.value)) {
                     alert('Gaji maksimum harus lebih besar dari gaji minimum');
+                    this.value = '';
+                }
+            });
+            
+            salaryMin.addEventListener('change', function() {
+                if (salaryMax.value && this.value && parseInt(this.value) > parseInt(salaryMax.value)) {
+                    alert('Gaji minimum harus lebih kecil dari gaji maksimum');
                     this.value = '';
                 }
             });
@@ -375,4 +308,38 @@
         });
     });
 </script>
+
+<style>
+    .job-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .badge-job-type {
+        font-size: 0.8em;
+        padding: 5px 10px;
+    }
+    
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section .lead {
+            font-size: 1rem;
+        }
+        
+        .job-card .card-body .row {
+            text-align: center;
+        }
+        
+        .job-card .card-body .col-md-3 {
+            margin-top: 15px;
+        }
+    }
+</style>
 @endsection

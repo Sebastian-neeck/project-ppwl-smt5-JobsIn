@@ -184,27 +184,7 @@
             </div>
 
             <!-- Share Job -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-light">
-                    <h6 class="mb-0">Bagikan Lowongan</h6>
-                </div>
-                <div class="card-body">
-                    <div class="d-flex justify-content-center gap-2">
-                        <button class="btn btn-outline-primary rounded-circle p-3">
-                            <i class="bi bi-facebook"></i>
-                        </button>
-                        <button class="btn btn-outline-info rounded-circle p-3">
-                            <i class="bi bi-twitter"></i>
-                        </button>
-                        <button class="btn btn-outline-success rounded-circle p-3">
-                            <i class="bi bi-whatsapp"></i>
-                        </button>
-                        <button class="btn btn-outline-secondary rounded-circle p-3">
-                            <i class="bi bi-link-45deg"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+            
 
             <!-- Similar Jobs -->
             <div class="card shadow-sm">

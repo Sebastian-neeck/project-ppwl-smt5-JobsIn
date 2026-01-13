@@ -33,11 +33,6 @@
         <div class="col-md-9 col-lg-10 ms-sm-auto px-md-4">
             <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
                 <h1 class="h2">Admin Dashboard</h1>
-                <div class="btn-toolbar mb-2 mb-md-0">
-                    <div class="btn-group me-2">
-                        <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
-                    </div>
-                </div>
             </div>
 
             <!-- Stats Cards -->
@@ -193,28 +188,16 @@
                         </div>
                         <div class="card-body">
                             <div class="row g-3">
-                                <div class="col-md-3 col-6">
+                                <div class="col-md-6 col-6">
                                     <a href="{{ route('admin.users') }}" class="btn btn-outline-primary w-100 py-3">
                                         <i class="bi bi-people display-6 d-block mb-2"></i>
                                         Manage Users
                                     </a>
                                 </div>
-                                <div class="col-md-3 col-6">
+                                <div class="col-md-6 col-6">
                                     <a href="{{ route('admin.jobs') }}" class="btn btn-outline-success w-100 py-3">
                                         <i class="bi bi-briefcase display-6 d-block mb-2"></i>
                                         Manage Jobs
-                                    </a>
-                                </div>
-                                <div class="col-md-3 col-6">
-                                    <a href="#" class="btn btn-outline-warning w-100 py-3">
-                                        <i class="bi bi-bar-chart display-6 d-block mb-2"></i>
-                                        View Reports
-                                    </a>
-                                </div>
-                                <div class="col-md-3 col-6">
-                                    <a href="#" class="btn btn-outline-info w-100 py-3">
-                                        <i class="bi bi-gear display-6 d-block mb-2"></i>
-                                        Settings
                                     </a>
                                 </div>
                             </div>

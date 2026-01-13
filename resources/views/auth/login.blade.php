@@ -62,12 +62,7 @@
                     </button>
 
                     <!-- Demo Credentials -->
-                    <div class="alert alert-info">
-                        <small class="d-block mb-1"><strong>Demo Credentials:</strong></small>
-                        <small class="d-block mb-1">Admin: admin@jobstreet.com / password123</small>
-                        <small class="d-block mb-1">HRD: hrd@example.com / password123</small>
-                        <small class="d-block">Applicant: john@example.com / password123</small>
-                    </div>
+                   
                 </form>
                 
                 <!-- Register Link -->
@@ -78,28 +73,10 @@
                 </div>
 
                 <!-- Divider -->
-                <div class="position-relative my-4">
-                    <hr>
-                    <div class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted">
-                        OR
-                    </div>
-                </div>
+                
 
                 <!-- Social Login -->
-                <div class="text-center">
-                    <p class="text-muted mb-3">Sign in with</p>
-                    <div class="d-flex justify-content-center gap-3">
-                        <button type="button" class="btn btn-outline-primary rounded-circle p-3">
-                            <i class="bi bi-google"></i>
-                        </button>
-                        <button type="button" class="btn btn-outline-primary rounded-circle p-3">
-                            <i class="bi bi-facebook"></i>
-                        </button>
-                        <button type="button" class="btn btn-outline-primary rounded-circle p-3">
-                            <i class="bi bi-linkedin"></i>
-                        </button>
-                    </div>
-                </div>
+               
             </div>
         </div>
     </div>

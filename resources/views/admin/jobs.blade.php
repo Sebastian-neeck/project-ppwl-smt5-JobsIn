@@ -112,11 +112,6 @@
                                 </tbody>
                             </table>
                         </div>
-
-                        <!-- Pagination -->
-                        <div class="d-flex justify-content-center mt-4">
-                            {{ $jobs->links() }}
-                        </div>
                     @else
                         <div class="text-center py-5">
                             <i class="bi bi-briefcase display-1 text-muted mb-4"></i>
@@ -133,7 +128,7 @@
                     <div class="card bg-primary text-white">
                         <div class="card-body">
                             <h6 class="card-title">Total Jobs</h6>
-                            <h3>{{ $jobs->total() }}</h3>
+                            <h3>{{ $jobs->count() }}</h3>
                         </div>
                     </div>
                 </div>
